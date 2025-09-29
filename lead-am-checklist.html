@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead AM Shift Execution Checklist</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #003366; }
+        details { margin-bottom: 10px; }
+        summary { font-weight: bold; cursor: pointer; }
+        ul { list-style-type: none; padding-left: 0; }
+        li { margin-bottom: 5px; }
+        input[type="text"], input[type="date"] { width: 100%; max-width: 300px; margin-bottom: 10px; padding: 5px; }
+        #progress { margin-bottom: 20px; font-weight: bold; }
+        input[type="checkbox"] { margin-right: 10px; transform: scale(1.5); }
+    </style>
+</head>
+<body>
+    <h1>United Airlines Lead AM Shift Execution</h1>
+    
+    <label for="leadName">Lead Name:</label>
+    <input type="text" id="leadName"><br>
+    <label for="zoneArea">Zone Area:</label>
+    <input type="text" id="zoneArea"><br>
+    <label for="date">Date:</label>
+    <input type="date" id="date"><br>
+    
+    <div id="progress">Progress: 0%</div>
+    
+    <details open>
+        <summary>Start of Shift – S.T.A.R. Flight Plan & Prepare</summary>
+        <ul>
+            <li><input type="checkbox" class="check"> Begin the shift with a structured briefing on S.T.A.R Flights with the area Supervisor to align on priorities and updates.</li>
+            <li><input type="checkbox" class="check"> Walk gates, check safety, supplies, and equipment.</li>
+            <li><input type="checkbox" class="check"> Verify radio is fully charged and functioning properly.</li>
+            <li><input type="checkbox" class="check"> Review flight S.T.A.R, W/R, delays, QTs, OVS and staffing assign.</li>
+            <li><input type="checkbox" class="check"> Decide where to focus your support—lead, don’t just plug in.</li>
+            <li><input type="checkbox" class="check"> Plan for special situations (OVS, WR, etc.) and share your plan with CSRs and supervisor.</li>
+        </ul>
+    </details>
+    
+    <details>
+        <summary>During Shift – Lead & Support</summary>
+        <ul>
+            <li><input type="checkbox" class="check"> Arrive at gates with a plan. Use tools like Volare, Mobile Agent, Aero, Etc.</li>
+            <li><input type="checkbox" class="check"> Email, Teams - supervisor with updates (delays, OT-1, CSR controllable etc.).</li>
+            <li><input type="checkbox" class="check"> Empower CSRs—guide their decisions, don’t just take over.</li>
+            <li><input type="checkbox" class="check"> Use radio communication professionally at all times—maintain clear, respectful, and concise messaging</li>
+            <li><input type="checkbox" class="check"> De-escalate issues calmly and privately. Show empathy and advocate for customers.</li>
+            <li><input type="checkbox" class="check"> Create win-win solutions for both customers and team.</li>
+            <li><input type="checkbox" class="check"> Be visible—spend most of your time in the operation. Greet, engage, and support your team.</li>
+            <li><input type="checkbox" class="check"> Collaborate with other departments and recognize great teamwork.</li>
+        </ul>
+    </details>
+    
+    <details>
+        <summary>Mentoring & Development</summary>
+        <ul>
+            <li><input type="checkbox" class="check"> Coach CSRs respectfully and privately. Start with positives.</li>
+            <li><input type="checkbox" class="check"> Confirm understanding—ask them to explain or demonstrate.</li>
+            <li><input type="checkbox" class="check"> Follow up within 24 hours. Loop in STC or supervisor if needed.</li>
+            <li><input type="checkbox" class="check"> Recognize good work daily—use Bravo or United 100.</li>
+            <li><input type="checkbox" class="check"> Escalate only when mentoring doesn’t work or behavior is inappropriate.</li>
+        </ul>
+    </details>
+    
+    <details>
+        <summary>Safety & Culture</summary>
+        <ul>
+            <li><input type="checkbox" class="check"> Check for safety risks before each flight.</li>
+            <li><input type="checkbox" class="check"> Talk about safety often—praise good habits, correct gently.</li>
+            <li><input type="checkbox" class="check"> Lead by example—no shortcuts, stay current on training.</li>
+            <li><input type="checkbox" class="check"> Intervene immediately if safety is at risk.</li>
+            <li><input type="checkbox" class="check"> Fix or report hazards—don’t wait for someone else (GSAP, Teams, Sup).</li>
+        </ul>
+    </details>
+    
+    <details>
+        <summary>End of Shift – Transition & Admin</summary>
+        <ul>
+            <li><input type="checkbox" class="check"> Hold a quick huddle—share feedback, wins, and unresolved issues.</li>
+            <li><input type="checkbox" class="check"> Prep area for next shift (delegate equipment/supply check).</li>
+            <li><input type="checkbox" class="check"> Debrief incoming team or send summary if shifts don’t overlap.</li>
+        </ul>
+    </details>
+    
+    <details>
+        <summary>Off-Cycle Tasks</summary>
+        <ul>
+            <li><input type="checkbox" class="check"> Complete training and understand new policies.</li>
+            <li><input type="checkbox" class="check"> Promote tech tools—show how they work and share feedback.</li>
+            <li><input type="checkbox" class="check"> Explain metrics clearly—connect them to gate performance.</li>
+            <li><input type="checkbox" class="check"> Take care of yourself—breaks, hydration, decompress when needed.</li>
+        </ul>
+    </details>
+    
+    <script>
+        const checkboxes = document.querySelectorAll('.check');
+        const progress = document.getElementById('progress');
+        
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const percentage = Math.round((checked / total) * 100);
+            progress.textContent = `Progress: ${percentage}%`;
+            localStorage.setItem('checklistProgress', JSON.stringify(Array.from(checkboxes).map(cb => cb.checked)));
+        }
+        
+        // Load from localStorage
+        const saved = localStorage.getItem('checklistProgress');
+        if (saved) {
+            const states = JSON.parse(saved);
+            checkboxes.forEach((cb, i) => {
+                cb.checked = states[i];
+            });
+            updateProgress();
+        }
+        
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', updateProgress);
+        });
+    </script>
+</body>
+</html>
